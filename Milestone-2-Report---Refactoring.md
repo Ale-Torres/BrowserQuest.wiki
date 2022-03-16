@@ -4,6 +4,30 @@ Introduction: description of chosen project
 
 Code smells: describe the identified code smells and how you identified them
 
+1. Functions with too many arguments
+
+In the function astar.js, there are multiple functions with too many arguments. Also, the parameters to these functions are vaguely named. 
+
+An example of this is the function diagonalSuccessors in the astar.js file, which implements the AStar pathfinder algorithm. The function declaration is "function diagonalSuccessors($N, $S, $E, $W, N, S, E, W, grid, rows, cols, result, i)". There are multiple functions with this many parameters in this file.
+
+A solution to fix this smell would be to group similar variables together in a class or struct. For example, N,S,E,W appears to represent directions (north, south, east, and west), and because these variables are all related, they can be coupled together. Similarily rows, columns, and possibly grid are related enough, that these could be put in a single class. 
+
+2. No indentation in client/js/lib/css3-mediaqueries.js
+
+The file css3-mediaqueries.js is a mess. It appears as if indentation was lost at some point perhaps when code was copied and pasted. At any rate, the lack of indentation is a code smell, because indentation improves readability by separating logical block, and differentiating chunks of code.
+
+To fix this issue, proper indentation should be added. 
+
+3. High Cyclomatic Complexity in functions
+
+There are a number of functions, mostly from open source code in the lib folder, which contain high cyclomatic complexity. One such example is the function decode in bison.js
+
+This function has a cyclomatic complexity of 34, over 78 lines of code. To improve this, the code should be broken down into smaller submodules (functions), and any redundancy eliminated. 
+
+Another example is found in the previously mentioned file css3-mediaqueries.js with an ominously named function "_40", which has a cyclomatic complexity of 75, which is generally considered unmaintanable.
+
+4. 
+
 ***
 
 Testing code: describe the coverage of the impacted code and any tests that you needed to add
