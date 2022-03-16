@@ -31,6 +31,11 @@ I used a visual studio code extension to calculate the cyclomatic complexity of 
 4. OO Abusers: Switch Statements
 In the init function for the server js file ws.js, a switch statement is abused there. A switch is used with just one case and a default case. An if/else block or methods would have sufficed here.
 
+5. Speculative Generality
+
+There are a lot of unused variables and methods throughout the project. Usually variables that are never called or used for example self in client/js/entity.js or empty function temp in bin/r.js.
+
+6. 
 ***
 
 Testing code: describe the coverage of the impacted code and any tests that you needed to add
