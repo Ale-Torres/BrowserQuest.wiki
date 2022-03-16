@@ -1,8 +1,8 @@
-Introduction: description of chosen project
+Introduction: description of the chosen project
 
 ***
 
-Code smells: describe the identified code smells and how you identified them
+Code smells: describe the identified code smells and how you placed them.
 
 1. Functions with too many arguments
 
@@ -10,21 +10,23 @@ In the function astar.js, there are multiple functions with too many arguments. 
 
 An example of this is the function diagonalSuccessors in the astar.js file, which implements the AStar pathfinder algorithm. The function declaration is "function diagonalSuccessors($N, $S, $E, $W, N, S, E, W, grid, rows, cols, result, i)". There are multiple functions with this many parameters in this file.
 
-A solution to fix this smell would be to group similar variables together in a class or struct. For example, N,S,E,W appears to represent directions (north, south, east, and west), and because these variables are all related, they can be coupled together. Similarily rows, columns, and possibly grid are related enough, that these could be put in a single class. 
+A solution to fix this smell would be to group similar variables together in a class or struct. For example, N, S, E, W appears to represent directions (north, south, east, and west), and because these variables are all related, they can be coupled together. Similarly, "rows," "columns," and possibly "grid" are connected enough that we could put these in a single class. 
 
 2. No indentation in client/js/lib/css3-mediaqueries.js
 
-The file css3-mediaqueries.js is a mess. It appears as if indentation was lost at some point perhaps when code was copied and pasted. At any rate, the lack of indentation is a code smell, because indentation improves readability by separating logical block, and differentiating chunks of code.
+The file css3-mediaqueries.js is a mess. It appears as if indentation was lost, perhaps when code was copied and pasted. At any rate, the lack of indentation is a code smell because indentation improves readability by separating logical blocks and differentiating chunks of code.
 
-To fix this issue, proper indentation should be added. 
+To fix this issue, the proper indentation should be added. 
 
 3. High Cyclomatic Complexity in functions
 
-There are a number of functions, mostly from open source code in the lib folder, which contain high cyclomatic complexity. One such example is the function decode in bison.js
+Several functions are mostly from open source code in the lib folder, which contains high cyclomatic complexity. One such example is the function decode in bison.js
 
-This function has a cyclomatic complexity of 34, over 78 lines of code. To improve this, the code should be broken down into smaller submodules (functions), and any redundancy eliminated. 
+This function has a cyclomatic complexity of 34, over 78 lines. To improve this, code should be broken down into smaller submodules (functions), and any redundancy eliminated. 
 
-Another example is found in the previously mentioned file css3-mediaqueries.js with an ominously named function "_40", which has a cyclomatic complexity of 75, which is generally considered unmaintanable.
+Another example is found in the previously mentioned file css3-mediaqueries.js with an ominously named function "_40", which has a cyclomatic complexity of 75, which is generally considered unmaintainable.
+
+I used a visual studio code extension to calculate the cyclomatic complexity of different files in the project and used these values. 
 
 4. 
 
@@ -38,7 +40,7 @@ Refactoring (include a subsection for each code smell)
 
 ***
 
-Refactoring 1: describe the planned refactoring, describe which steps where performed and how (e.g., using the IDE). Use screen shots where appropriate. Describe an assessment of the merit of the result.  Demonstrate that the refactoring has not broken the software (run the unit tests)
+Refactoring 1: describe the planned refactoring, describe which steps where performed and how (e.g., using the IDE). Use screen shots where appropriate. Describe an assessment of the merit of the result. Demonstrate that the refactoring has not broken the software (run the unit tests)
 
 ***
 
