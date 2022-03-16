@@ -28,7 +28,8 @@ Another example is found in the previously mentioned file css3-mediaqueries.js w
 
 I used a visual studio code extension to calculate the cyclomatic complexity of different files in the project and used these values. 
 
-4. 
+4. OO Abusers: Switch Statements
+In the init function for the server js file ws.js, a switch statement is abused there. A switch is used with just one case and a default case. An if/else block or methods would have sufficed here.
 
 ***
 
