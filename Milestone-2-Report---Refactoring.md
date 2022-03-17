@@ -12,13 +12,7 @@ An example of this is the function diagonalSuccessors in the astar.js file, whic
 
 A solution to fix this smell would be to group similar variables together in a class or struct. For example, N, S, E, W appears to represent directions (north, south, east, and west), and because these variables are all related, they can be coupled together. Similarly, "rows," "columns," and possibly "grid" are connected enough that we could put these in a single class. (x, y, cx, cy, width, height) all seem to represent co-ordinates and/or measurements and could be package in some sort of measure class.
 
-2. No indentation in client/js/lib/css3-mediaqueries.js
-
-The file css3-mediaqueries.js is a mess. It appears as if indentation was lost, perhaps when code was copied and pasted. At any rate, the lack of indentation is a code smell because indentation improves readability by separating logical blocks and differentiating chunks of code.
-
-To fix this issue, the proper indentation should be added. 
-
-3. High Cyclomatic Complexity in functions
+2. High Cyclomatic Complexity in functions
 
 Several functions are mostly from open source code in the lib folder, which contains high cyclomatic complexity. One such example is the function decode in bison.js
 
@@ -28,28 +22,27 @@ Another example is found in the previously mentioned file css3-mediaqueries.js w
 
 I used a visual studio code extension to calculate the cyclomatic complexity of different files in the project and used these values. 
 
-4. OO Abusers: Switch Statements
+3. OO Abusers: Switch Statements
 In the init function for the server js file ws.js, a switch statement is abused there. A switch is used with just one case and a default case. An if/else block or methods would have sufficed here.
 
-5. Speculative Generality
+4. Speculative Generality
 
 There are a lot of unused variables and methods throughout the project. Usually variables that are never called or used for example self in client/js/entity.js or empty function temp in bin/r.js.
 
-6. 
-***
+5. 
 
+***
 Testing code: describe the coverage of the impacted code and any tests that you needed to add
-
 ***
+
+1. The decode function, which I will focus on solving does not have very many dependencies. It is a very complicated function though (hence the high cyclomatic complexity), so many tests will need to be added to cover every part of the function and make sure no breaking changes are added.
 
 Refactoring (include a subsection for each code smell)
-
 ***
 
 Refactoring 1: describe the planned refactoring, describe which steps where performed and how (e.g., using the IDE). Use screen shots where appropriate. Describe an assessment of the merit of the result. Demonstrate that the refactoring has not broken the software (run the unit tests)
 
 ***
-
 Refactoring 2: …
 
 
