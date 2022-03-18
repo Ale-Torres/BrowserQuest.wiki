@@ -25,7 +25,7 @@ This function has a cyclomatic complexity of 34, over 78 lines. To improve this,
 
 Another example is found in the previously mentioned file css3-mediaqueries.js with an ominously named function "_40", which has a cyclomatic complexity of 75, generally considered unmaintainable.
 
-I used a visual studio code extension to calculate the cyclomatic complexity of different files in the project and used these values.
+I used a visual studio code extension to calculate the cyclomatic complexity of different functions in files in the project and used these values.
 </li>
 <li>
 <b>Assignment made within subexpression</b>
