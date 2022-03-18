@@ -244,6 +244,125 @@ File                          | % Stmts | % Branch | % Funcs | % Lines | Uncover
  trimDots_function_to_test.js |   92.85 |    69.23 |     100 |   92.85 | 26
 
 </li>
+<li>
+<b>Solution for function with duplicate code.</b>
+
+The solution for this code smell is to implement all the code variants within one function and call the function with variables to change behaviour. The change can be seen in the two code fragments below, showing the original code compared to the refactored code.
+
+<code>
+
+    if(c.orientation === Types.Orientations.LEFT) {
+        c.movement.start(this.game.currentTime,
+            function(x) {
+            c.x = x;
+            c.hasMoved();
+            },
+            function() {
+            c.x = c.movement.endValue;
+            c.hasMoved();
+            c.nextStep();
+            },
+            c.x - tick,
+            c.x - 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.RIGHT) {
+        c.movement.start(this.game.currentTime,
+            function(x) {
+            c.x = x;
+            c.hasMoved();
+            },
+            function() {
+            c.x = c.movement.endValue;
+            c.hasMoved();
+            c.nextStep();
+            },
+            c.x + tick,
+            c.x + 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.UP) {
+        c.movement.start(this.game.currentTime,
+            function(y) {
+            c.y = y;
+            c.hasMoved();
+            },
+            function() {
+            c.y = c.movement.endValue;
+            c.hasMoved();
+            c.nextStep();
+            },
+            c.y - tick,
+            c.y - 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.DOWN) {
+        c.movement.start(this.game.currentTime,
+            function(y) {
+            c.y = y;
+            c.hasMoved();
+            },
+            function() {
+            c.y = c.movement.endValue;
+            c.hasMoved();
+            c.nextStep();
+            },
+            c.y + tick,
+            c.y + 16,
+            c.moveSpeed);
+    }
+
+</code>
+<code>
+
+    updateorstop = function(axis, value, stop){
+        if(axis == 0){
+            c.x = value;
+        } 
+        else {
+            c.y = value;
+        }
+        // Run as stop function
+        if(stop == 1){
+            c.nextStep();
+        }
+        c.hasMoved();
+    }
+
+    if(c.orientation === Types.Orientations.LEFT) {
+        c.movement.start(this.game.currentTime,
+            updateorstop(0, x, 0),
+            updateorstop(0, c.movement.endValue, 1),
+            c.x - tick,
+            c.x - 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.RIGHT) {
+        c.movement.start(this.game.currentTime,
+            updateorstop(0, x, 0),
+            updateorstop(0, c.movement.endValue, 1),
+            c.x + tick,
+            c.x + 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.UP) {
+        c.movement.start(this.game.currentTime,
+            updateorstop(0, y, 0),
+            updateorstop(0, c.movement.endValue, 1),
+            c.y - tick,
+            c.y - 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.DOWN) {
+        c.movement.start(this.game.currentTime,
+            updateorstop(0, y, 0),
+            updateorstop(0, c.movement.endValue, 1),
+            c.y + tick,
+            c.y + 16,
+            c.moveSpeed);
+    }
+</code>
+</li>
 </ol>
 <h2>Team Work Log</h2>
 
