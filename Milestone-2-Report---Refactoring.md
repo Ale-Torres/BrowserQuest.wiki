@@ -65,6 +65,21 @@ As can be seen, this function makes an assignment within a loop. This is not a g
 <b>OO Abusers: Switch Statements</b>
 
 A switch statement is abused in the init function for the server js file ws.js. A switch is used with just one case and a default case. An if/else block, or methods would have sufficed here. 
+
+Redundant and avoidable conditional statements
+
+Throughout the processmap.js file there was several locations across functions where there was redundant if / for statements. The functions were found adding extra if statements when they led to the same outcome in some cases. Below is an example: 
+<code>
+
+        if(mode === "client") {
+            if(property.name === "v") {
+                map.high.push(id);
+            }
+<code>
+
+As seen above map.high.push(id) only can happen when it is both mode === client and when name = v therefore both if statements can be combined to speed up the code. Across processmap there was other functions found following the same logic.
+
+
 </li>
 <li>
 <b>Code clones</b>
