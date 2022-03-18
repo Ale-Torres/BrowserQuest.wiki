@@ -61,13 +61,9 @@ A solution to fix this smell would be to group similar variables together in a c
 </ol>
 
 <h2>Team Work Log</h2>
-<
-Meeting to discuss Milestone 2: March 5th 2022 3pm-
 
-| Date | Time | Members | Action |
-|:-----|:-----|:-------|:-------|
-| March 5th | 3pm- | Team | Meeting to discuss Milestone 2 |
-| March 14 | 3pm | Sam | Looked into potential code smell, wrote a few in the wiki.
-| March 15 | 10am | Sam | Investigated code complexity of different functions identified decode function, looked into how to write unit tests in java script. Wrote unit tests for decode function. Refactored code to reduce cyclomatic complexity.
-
-
+| Date        | Time          | Members  | Action |
+| ------------- |-------------| -----| ---- |
+| March 5th      | 3pm | Team | Meeting to discuss Milestone 2 | 
+| March 14      | 10am      |   Sam | Looked into potential code smell, wrote a few in the wiki. |
+| March 15 | 10am | Sam | Investigated code complexity of different functions identified decode function, looked into how to write unit tests in java script. Wrote unit tests for decode function. Refactored code to reduce cyclomatic complexity. |
