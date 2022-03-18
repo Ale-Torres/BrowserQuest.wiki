@@ -133,13 +133,14 @@ I encountered some difficulty testing the various functions in astar.js due to a
 
 The decode function, which I will focus on solving, does not have very many dependencies. It is a very complicated function, though (hence the high cyclomatic complexity), so many tests will need to be added to cover every part of the function and make sure no breaking changes are added.
 </li>
-</ol>
+
 
 <b>Re used if statements</b>
 
 For the processmap.js where there was repetitive if statements, unit tests under processmap.test.js 
  to test the shortening of the methods. The purpose of the tests is to determine if the new if statements passed in yielded the same output 'result'. I tested each if statement in the method processMap for each statement to make sure nothing is broken.
 
+</ol>
 
 <h2>Refactoring</h2>
 <i>(include a subsection for each code smell)</i>
