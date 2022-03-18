@@ -75,7 +75,7 @@ Throughout the processmap.js file there was several locations across functions w
             if(property.name === "v") {
                 map.high.push(id);
             }
-<code>
+</code>
 
 As seen above map.high.push(id) only can happen when it is both mode === client and when name = v therefore both if statements can be combined to speed up the code. Across processmap there was other functions found following the same logic.
 
