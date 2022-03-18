@@ -10,7 +10,7 @@ For Milestone 2 we decided to continue with a different repository as our PyMess
 <li>
 <b>Functions with too many arguments</b>
 
-In the function astar.js, there are multiple functions with too many arguments. Also, the parameters to these functions are vaguely named. 
+In the function client/js/lib/astar.js, there are multiple functions with too many arguments. Also, the parameters to these functions are vaguely named. 
 
 An example of this is the function diagonalSuccessors in the astar.js file, which implements the AStar pathfinder algorithm. The function declaration is "function diagonalSuccessors($N, $S, $E, $W, N, S, E, W, grid, rows, cols, result, i)". Multiple functions with these parameters are passed as variables to the find algorithm function to implement the different pathfinding algorithms. Another example of this is the function init in server/js/chestarea.js. It has a parameter list of 9, including id, x, y, width, height, cx, cy, items, and world.
 
@@ -19,7 +19,7 @@ This code smell was identified when looking through astar.js. I saw that many fu
 <li>
 <b>Function with high cyclomatic complexity</b>
 
-Several functions are primarily from open source code in the lib folder, which contains high cyclomatic complexity. One such example is the function decode in bison.js
+Several functions are primarily from open source code in the lib folder, which contains high cyclomatic complexity. One such example is the function decode in client/js/lib/bison.js
 
 This function has a cyclomatic complexity of 34, over 78 lines. To improve this, code should be broken down into smaller submodules (functions), and any redundancy eliminated.
 
