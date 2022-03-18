@@ -1,8 +1,7 @@
 
 <h2>Introduction</h2>
 <i>Description of our project</i>
-
-
+<li>
 For Milestone 2 we decided to continue with a different repository as our PyMessage Milestone 1 project was not too complex. The new project we decided upon was called BrowserQuest. BrowserQuest is a Mozzila legacy system that was intended to be a JavaScript multiplayer game experiment. The repository was large and had lots of different folders and files. The experiment system was a excellent choice to determine code smells as lots of different programmers wrote different source files allowing for different styles of programming and different code smells. 
 
 <h2>Code smells</h2>
