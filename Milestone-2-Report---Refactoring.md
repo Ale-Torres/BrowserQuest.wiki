@@ -158,9 +158,11 @@ File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
 
 To fix this code smell, I noticed that it was designed to handle many different kinds of decoding, such as strings, floating point numbers, fixed point numbers, arrays, integers, objects and binary data. There was also an operation performed for every type of data to decode, which was duplicated in the various if-else functions.
 
-The code block below shows the function to handle the operation that is perforemd in various places throughout the if-else statements.
+The code block below shows the refactoring of the decode function, after adding a number of smaller functions to handle specific types of decoding. Note that in the original code, this was all done in one large complex function, with the logic for each decoding implemented within and if-else block.
+
+
 <code>
-    
+
     function _add_decoded_sec(frame, decoding, key=null) {
         if(frame instanceof Array) {
             frame.push(decoding);
@@ -168,6 +170,253 @@ The code block below shows the function to handle the operation that is perforem
             frame[key] = decoding;
         }
     }
+
+    function _decode_string(data, pos, frame, key) {
+        let e = 0;
+        while (data.charCodeAt(pos) === 65535) {
+            e += 65535;
+            pos++;
+        }
+        e += data.charCodeAt(pos++);
+
+        _add_decoded_sec(frame, data.substr(pos, e), key);
+
+        pos += e;
+
+        return pos;
+    }
+
+    function _decode_floats(data, t, pos, f, key) {
+        let  r = 0;
+        if (((t - 13) / 2 | 0) === 0) {
+            r = data.charCodeAt(pos);
+            if (r > 127) {
+                e = 0;
+                r -= 128;
+                pos++;
+
+            } else {
+                e = data.charCodeAt(pos + 1);
+                pos += 2;
+            }
+
+        } else {
+            e = (data.charCodeAt(pos) << 16) + data.charCodeAt(pos + 1);
+            r = data.charCodeAt(pos + 2);
+            pos += 3;
+        }
+
+        e = t % 2 ? e + r * 0.01 : 0 - (e + r * 0.01);
+        _add_decoded_sec(f, e, key);
+
+        return pos;
+    }
+
+    function _decode_fixed(frame, type, key) {
+        type = type - 17;
+        let decoding = 0;
+        if (type > 115) {
+            decoding = 0 - type + 116;
+        } else {
+            decoding = type + 1;
+        }
+        _add_decoded_sec(frame, decoding, key);
+    }
+
+
+
+    function decode(data) {
+        var pos = 0;
+        let data_len = data.length;
+        var stack = [];
+        var dec = undefined;
+        var frame = null;
+        var t = 0;
+        var i = -1;
+        var dict = false, set = false;
+        var key = '', e = null, r = 0;
+
+        while (pos < data_len) {
+            t = data.charCodeAt(pos++);
+            frame = stack[i];
+
+            // Keys
+            if (dict && set && t > 16) {
+                key = data.substring(pos, pos + t - 17);
+                pos += t - 17;
+                set = false;
+            // Array / Objects
+            } else if (t === 8){
+                e = new Array();
+                set = false;
+                dict = false;
+                if(dec !== undefined){
+                    _add_decoded_sec(frame, e, key);
+                } else {
+                    dec = e;
+                }
+                stack.push(e);
+                i++;
+            } else if(t === 10) {
+                e = new Object();
+                set = true;
+                dict = true;
+                if(dec !== undefined){
+                    _add_decoded_sec(frame, e, key);
+                } else {
+                    dec = e;
+                }
+                stack.push(e);
+                i++;
+            } else if (t === 11 || t === 9) {
+                stack.pop();
+                set = dict = !(stack[--i] instanceof Array);
+            // Fixed
+            } else if (t > 16) {
+                _decode_fixed(frame, t, key);
+                set = true;
+
+            } else if (t > 0 && t < 5) {
+                if (((t - 1) / 2 | 0) === 0) {
+                    e = data.charCodeAt(pos);
+                    pos++;
+
+                } else {
+                    e = (data.charCodeAt(pos) << 16) + data.charCodeAt(pos + 1);
+                    pos += 2;
+                }
+                e = t % 2 ? e + 1 : 0 - e;
+                _add_decoded_sec(frame, e, key);
+                set = true;
+
+            // Floats
+            } else if (t > 12 && t < 17) {
+                pos = _decode_floats(data, t, pos, frame, key);
+                set = true;
+            // Booleans
+            } else if (t > 4 && t < 7) {
+                _add_decoded_sec(frame, t === 5, key);
+                set = true;
+
+            // Null
+            } else if (t === 0) {
+                _add_decoded_sec(frame, null, key);
+                set = true;
+
+            // Strings
+            } else if (t === 7) {
+                pos = _decode_string(data, pos, frame, key);
+                set = true;
+            }
+        }
+        return dec;
+    }
+</code>
+
+Compare to the original unrefactored code:
+<code>
+        
+        function decode(data) {
+        var p = 0, l = data.length;
+        var stack = [], dec = undefined, f = null, t = 0, i = -1;
+        var dict = false, set = false;
+        var key = '', e = null, r = 0;
+        while (p < l) {
+            t = data.charCodeAt(p++);
+            f = stack[i];
+
+            // Keys
+            if (dict && set && t > 16) {
+                key = data.substring(p, p + t - 17);
+                p += t - 17;
+                set = false;
+
+            // Array / Objects
+            } else if (t === 8 || t === 10) {
+                e = t === 8 ? new Array() : new Object();
+                set = dict = t === 10;
+                dec !== undefined ? f instanceof Array ? f.push(e)
+                                                       : f[key] = e : dec = e;
+
+                stack.push(e);
+                i++;
+
+            } else if (t === 11 || t === 9) {
+                stack.pop();
+                set = dict = !(stack[--i] instanceof Array);
+
+            // Fixed
+            } else if (t > 16) {
+                t = t - 17;
+                t = t > 115 ? (0 - t + 116) : t + 1;
+                f instanceof Array ? f.push(t) : f[key] = t;
+                set = true;
+
+            } else if (t > 0 && t < 5) {
+                if (((t - 1) / 2 | 0) === 0) {
+                    e = data.charCodeAt(p);
+                    p++;
+
+                } else {
+                    e = (data.charCodeAt(p) << 16) + data.charCodeAt(p + 1);
+                    p += 2;
+                }
+                e = t % 2 ? e + 1 : 0 - e;
+                f instanceof Array ? f.push(e) : f[key] = e;
+                set = true;
+
+            // Floats
+            } else if (t > 12 && t < 17) {
+                if (((t - 13) / 2 | 0) === 0) {
+                    r = data.charCodeAt(p);
+                    if (r > 127) {
+                        e = 0;
+                        r -= 128;
+                        p++;
+
+                    } else {
+                        e = data.charCodeAt(p + 1);
+                        p += 2;
+                    }
+
+                } else {
+                    e = (data.charCodeAt(p) << 16) + data.charCodeAt(p + 1);
+                    r = data.charCodeAt(p + 2);
+                    p += 3;
+                }
+
+                e = t % 2 ? e + r * 0.01 : 0 - (e + r * 0.01);
+                f instanceof Array ? f.push(e) : f[key] = e;
+                set = true;
+
+            // Booleans
+            } else if (t > 4 && t < 7) {
+                f instanceof Array ? f.push(t === 5) : f[key] = t === 5;
+                set = true;
+
+            // Null
+            } else if (t === 0) {
+                f instanceof Array ? f.push(null) : f[key] = null;
+                set = true;
+
+            // Strings
+            } else if (t === 7) {
+                e = 0;
+                while (data.charCodeAt(p) === 65535) {
+                    e += 65535;
+                    p++;
+                }
+                e += data.charCodeAt(p++);
+                f instanceof Array ? f.push(data.substr(p, e))
+                                   : f[key] = data.substr(p, e);
+
+                p += e;
+                set = true;
+            }
+        }
+        return dec;
+    }
+
 </code>
 
 Coverage for the decode function unit tests can be shown below
@@ -175,9 +424,13 @@ File      | %Stmts | %Branch | %Funcs | %Lines | Uncovered Line #s
 ----------|---------|----------|---------|---------|-------                                                        
  bison.js |   87.57 |    78.26 |     100 |   87.03 | 39-40,49-51,63,71-72,82,95-96,105,151-152,178-180,193,255-256,294 
 
- As can be seen most of the branches in the decode function are covered, but because the functions are so complex, I was unsure what portions of the code were supposed to do, and so did not test those. I did not change those portions of the code though, so this shouldn't matter.
+ As can be seen most of the branches in the decode function are covered, but because the functions are so complex, I was unsure what certain portions of the code were supposed to do, and so did not test those. I did not change those portions of the code though, so this shouldn't matter.
 
  Furthermore, relevant code slices would not be changed either (meaning those portion of code that are not covered by the unit tests will not have changed behavior).
+
+ <b>Merit</b>
+
+ This refactoring significantly improved code readability and simplicity. And reduced the cyclomatic code complexity from 34 originally, to 22. I left some portions unchanged, because I wasn't sure what they were supposed to be doing, but with more investigation, the code complexity could further be reduced, be created more well named functions. 
 
 </li>
 <li>
@@ -207,6 +460,10 @@ Below is a table showing code coverage for the function
 File                          | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 ------------------------------|---------|----------|---------|---------|-------------------                         
  trimDots_function_to_test.js |   92.85 |    69.23 |     100 |   92.85 | 26
+
+<b>Merit of solution</b>
+
+This is obviously a small refactoring, and the code smell is relatively minor. Nonetheless, in a real world application, performing this refactoring in the many places throughout the code where the code smell appears, would improve readabilitiy and maintainability.
 
 </li>
 </ol>
