@@ -28,6 +28,40 @@ Another example is found in the previously mentioned file css3-mediaqueries.js w
 I used a visual studio code extension to calculate the cyclomatic complexity of different files in the project and used these values.
 </li>
 <li>
+<b>Assignment made within subexpression</b>
+In the file require-jquery.js there are a number of functions which make assignments within subexpressions. This is a code smell, as it makes code less readable.
+
+An example of where this occurs, is in the following code snippet:
+<code>
+
+    function trimDots(ary) {
+        var i, part;
+        for (i = 0; (part = ary[i]); i++) {
+            if (part === ".") {
+                ary.splice(i, 1);
+                i -= 1;
+            } else if (part === "..") {
+                if (i === 1 && (ary[2] === '..' || ary[0] === '..')) {
+                    //End of the line. Keep at least one nwon-dot
+                    //path segment at the front so it can be mapped
+                    //correctly to disk. Otherwise, there is likely
+                    //no path mapping for a path starting with '..'.
+                    //This can still fail, but catches the most reasonable
+                    //uses of ..
+                    break;
+                } else if (i > 0) {
+                    ary.splice(i - 1, 2);
+                    i -= 2;
+                }
+            }
+        }
+    }
+</code>
+
+As can be seen, this function makes an assignment within a for loop. This is not a good practice, as it makes the code less readable. I found this code smell using SonarLint, which also found other similar issues, which would take too much to to refactor, given that no unit testing was already written.
+
+</li>
+<li>
 <b>OO Abusers: Switch Statements</b>
 
 In the init function for the server js file ws.js, a switch statement is abused there. A switch is used with just one case and a default case. An if/else block or methods would have sufficed here.
@@ -143,6 +177,27 @@ File      | %Stmts | %Branch | %Funcs | %Lines | Uncovered Line #s
 
  As can be seen most of the branches in the decode function are covered, but because the functions are so complex, I was unsure what portions of the code were supposed to do, and so did not test those. I did not change those portions of the code though, so this shouldn't matter.
 
+</li>
+<li>
+<b>Solution for function with assignment made within subexpression</b>
+
+The solution for this code smell is to remove the assignment within the subexpression. As can be seen from the original vs. refactored code shown below.
+
+<code>
+
+    function trimDots(ary) {
+        var i, part;
+        for (i = 0; (part = ary[i]); i++) {
+</code>
+<code>
+
+    for (i = 0; ary[i]; i++) {
+        let part = ary[i];
+            if (part === ".") {
+                ary.splice(i, 1);
+                i -= 1;
+
+</code>
 </li>
 </ol>
 <h2>Team Work Log</h2>
