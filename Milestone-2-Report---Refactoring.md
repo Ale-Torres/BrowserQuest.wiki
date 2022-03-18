@@ -64,33 +64,33 @@ The decode function, which I will focus on solving does not have very many depen
 <b>Solution for function with too many arguments</b>    
 
 To fix this smell we grouped similar variables together in a an array. For example, N, S, E, W appears to represent directions (north, south, east, and west), and because these variables are all related, they can be defined in one array. The information for "grid" and "rows" is actually unnecessary, because they are already present in grid, by analyzing the dimensions of the array.
-
 <code>
 
-    function diagonalSuccessors($N, $S, $E, $W, N, S, E, W, grid, result, i) {
-        $N = $NSEW[0];
-        $S = $NSEW[1];
-        $E = $NSEW[2];
-        $W = $NSEW[3];
+    function diagonalSuccessorsFree($NSEW, NSEW, grid, result, i) {
         N = NSEW[0];
         S = NSEW[1];
         E = NSEW[2];
         W = NSEW[3];
 
-        if($N) {
-            $E && !grid[N][E] && (result[i++] = {x:E, y:N});
-            $W && !grid[N][W] && (result[i++] = {x:W, y:N});
+        rows = grid.length;
+        cols = grid[0].length;
+
+        $N = N > -1;
+        $S = S < rows;
+        $E = E < cols;
+        $W = W > -1;
+        if($E) {
+            $N && !grid[N][E] && (result[i++] = {x:E, y:N});
+            $S && !grid[S][E] && (result[i++] = {x:E, y:S});
         }
-        if($S){
-            $E && !grid[S][E] && (result[i++] = {x:E, y:S});
-            $W && !grid[S][W] && (result[i++] = {x:W, y:S});
+        if($W) {
+            $N && !grid[N][W] && (result[i++] = {x:W, y:N});
+            $S && !grid[S][W] && (result[i++] = {x:W, y:S});
         }
         return result;
     }
 </code>
-
 <i>Figure 1: Snipped of the refactored astar.js file</i>
-
 <code>
 
     function diagonalSuccessors($N, $S, $E, $W, 
