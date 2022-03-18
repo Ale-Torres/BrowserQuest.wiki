@@ -523,7 +523,6 @@ This is a small refactoring, and the code smell is relatively minor. Nonetheless
 
 Below is the original code under processMap that has repetitive if statements code smell. 
 <code>
-module.exports = function processMap(json, options) {
    
     var handleProp = function(property, id) {
         if(property.name === "c") {
@@ -575,6 +574,7 @@ And below is the refactoring to minimize the over use of if statements code smel
     }
 </code>
 
+As seen above the code is linked more smoothly and a handful if pointless if statements are removed in each if statement above. 
 
 <li>
 <b>Solution for function with duplicate code.</b>
