@@ -8,31 +8,32 @@
 <i>Description of the code smells and how we identified them</i>
 <ol>
 <li>
-    <b>Functions with too many arguments</b>
-    
-    In the function astar.js, there are multiple functions with too many arguments. Also, the parameters to these functions are vaguely named. 
-    
-    An example of this is the function diagonalSuccessors in the astar.js file, which implements the AStar pathfinder algorithm. The function declaration is "function diagonalSuccessors($N, $S, $E, $W, N, S, E, W, grid, rows, cols, result, i)". There are multiple functions with these parameters, which are passed as variables to the find algorithm function to implement the different pathfinding algorithms. Another example of this is the function init in server/js/chestarea.js. It has a parameter list of 9 including id, x, y, width, height, cx, cy, items, and world.
-</li>
-<li>
-    <b>Function with high cyclomatic complexity</b>
-    
-    Several functions are mostly from open source code in the lib folder, which contains high cyclomatic complexity. One such example is the function decode in bison.js
-    
-    This function has a cyclomatic complexity of 34, over 78 lines. To improve this, code should be broken down into smaller submodules (functions), and any redundancy eliminated. 
-    
-    Another example is found in the previously mentioned file css3-mediaqueries.js with an ominously named function "_40", which has a cyclomatic complexity of 75, which is generally considered unmaintainable.
-    I used a visual studio code extension to calculate the cyclomatic complexity of different files in the project and used these values.
-</li>
-<li>
-    <b>OO Abusers: Switch Statements</b>
-    
-    In the init function for the server js file ws.js, a switch statement is abused there. A switch is used with just one case and a default case. An if/else block or methods would have sufficed here.
-</li>
-<li>
-    <b>Speculative Generality</b>
+<b>Functions with too many arguments</b>
 
-    There are a lot of unused variables and methods throughout the project. Usually variables that are never called or used for example self in client/js/entity.js or empty function temp in bin/r.js.
+In the function astar.js, there are multiple functions with too many arguments. Also, the parameters to these functions are vaguely named. 
+
+An example of this is the function diagonalSuccessors in the astar.js file, which implements the AStar pathfinder algorithm. The function declaration is "function diagonalSuccessors($N, $S, $E, $W, N, S, E, W, grid, rows, cols, result, i)". There are multiple functions with these parameters, which are passed as variables to the find algorithm function to implement the different pathfinding algorithms. Another example of this is the function init in server/js/chestarea.js. It has a parameter list of 9 including id, x, y, width, height, cx, cy, items, and world.
+</li>
+<li>
+<b>Function with high cyclomatic complexity</b>
+
+Several functions are mostly from open source code in the lib folder, which contains high cyclomatic complexity. One such example is the function decode in bison.js
+
+This function has a cyclomatic complexity of 34, over 78 lines. To improve this, code should be broken down into smaller submodules (functions), and any redundancy eliminated.
+
+Another example is found in the previously mentioned file css3-mediaqueries.js with an ominously named function "_40", which has a cyclomatic complexity of 75, which is generally considered unmaintainable.
+
+I used a visual studio code extension to calculate the cyclomatic complexity of different files in the project and used these values.
+</li>
+<li>
+<b>OO Abusers: Switch Statements</b>
+
+In the init function for the server js file ws.js, a switch statement is abused there. A switch is used with just one case and a default case. An if/else block or methods would have sufficed here.
+</li>
+<li>
+<b>Speculative Generality</b>
+
+There are a lot of unused variables and methods throughout the project. Usually variables that are never called or used for example self in client/js/entity.js or empty function temp in bin/r.js.
 </li>
 </ol>
 
@@ -42,8 +43,8 @@
 <ol>
 <li>
 <b>Decode function</b>
-    
-    The decode function, which I will focus on solving does not have very many dependencies. It is a very complicated function though (hence the high cyclomatic complexity), so many tests will need to be added to cover every part of the function and make sure no breaking changes are added.
+
+The decode function, which I will focus on solving does not have very many dependencies. It is a very complicated function though (hence the high cyclomatic complexity), so many tests will need to be added to cover every part of the function and make sure no breaking changes are added.
 </li>
 </ol>
 
@@ -53,9 +54,9 @@
 
 <ol>
 <li>
-<bl>Solution for function with too many arguments</bl>
+<b>Solution for function with too many arguments</b>    
 
-    aA solution to fix this smell would be to group similar variables together in a class or struct. For example, N, S, E, W appears to represent directions (north, south, east, and west), and because these variables are all related, they can be coupled together. Similarly, "rows," "columns," and possibly "grid" are connected enough that we could put these in a single class. (x, y, cx, cy, width, height) all seem to represent co-ordinates and/or measurements and could be package in some sort of measure class.
+A solution to fix this smell would be to group similar variables together in a class or struct. For example, N, S, E, W appears to represent directions (north, south, east, and west), and because these variables are all related, they can be coupled together. Similarly, "rows," "columns," and possibly "grid" are connected enough that we could put these in a single class. (x, y, cx, cy, width, height) all seem to represent co-ordinates and/or measurements and could be package in some sort of measure class.
 </li>
 </ol>
 
