@@ -631,3 +631,5 @@ The solution for this code smell is to implement all the code variants within on
 | March 16 | 10am | Sam | Created unit tests for astar.js and refactored code to reduce number of variables in function
 | March 17 | 5pm | Sam | Created unit tests for trimDots_function_to_test.js and refactored code to reduce number of variables in function
 | March 17 | 7pm | Sam | Worked on wiki page to fully update all info about code smells previously worked on.
+| March 17 | 9pm | Sam | Worked on code smell related to embedded function call (trimDots) function. 
+| March 18 | 11am | Sam | Worked on wiki some more
