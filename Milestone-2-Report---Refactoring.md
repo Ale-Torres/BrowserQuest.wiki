@@ -64,12 +64,15 @@ As can be seen, this function makes an assignment within a for loop. This is not
 <li>
 <b>OO Abusers: Switch Statements</b>
 
-In the init function for the server js file ws.js, a switch statement is abused there. A switch is used with just one case and a default case. An if/else block or methods would have sufficed here.
+In the init function for the server js file ws.js, a switch statement is abused there. A switch is used with just one case and a default case. An if/else block or methods would have sufficed here. 
 </li>
 <li>
-<b>Speculative Generality</b>
+<b>Code clones</b>
 
-There are a lot of unused variables and methods throughout the project. Usually variables that are never called or used for example self in client/js/entity.js or empty function temp in bin/r.js.
+The file client/js/Updater.js contains type multiple small functions with similar implementation. They are type 3 clones. The code fragment below shows the code smell.
+<code>
+</code>
+As is seen, the function only changes by changing what value is assigned to what variable and adding a statement. This can be refactored by creating one separate function that can run in all the needed scenarios depending on the parameters used. This code smell was found using SonarCloud. This type of code smell was also found in ws.js, mobs.js, and gametypes.js.
 </li>
 </ol>
 
