@@ -12,26 +12,26 @@
 
 In the function astar.js, there are multiple functions with too many arguments. Also, the parameters to these functions are vaguely named. 
 
-An example of this is the function diagonalSuccessors in the astar.js file, which implements the AStar pathfinder algorithm. The function declaration is "function diagonalSuccessors($N, $S, $E, $W, N, S, E, W, grid, rows, cols, result, i)". There are multiple functions with these parameters, which are passed as variables to the find algorithm function to implement the different pathfinding algorithms. Another example of this is the function init in server/js/chestarea.js. It has a parameter list of 9 including id, x, y, width, height, cx, cy, items, and world.
+An example of this is the function diagonalSuccessors in the astar.js file, which implements the AStar pathfinder algorithm. The function declaration is "function diagonalSuccessors($N, $S, $E, $W, N, S, E, W, grid, rows, cols, result, i)". Multiple functions with these parameters are passed as variables to the find algorithm function to implement the different pathfinding algorithms. Another example of this is the function init in server/js/chestarea.js. It has a parameter list of 9, including id, x, y, width, height, cx, cy, items, and world.
 
 This code smell was identified when looking through astar.js. I saw that many functions had around 13 parameters, which is a lot. Furthermore, the names were not very descriptive.
 </li>
 <li>
 <b>Function with high cyclomatic complexity</b>
 
-Several functions are mostly from open source code in the lib folder, which contains high cyclomatic complexity. One such example is the function decode in bison.js
+Several functions are primarily from open source code in the lib folder, which contains high cyclomatic complexity. One such example is the function decode in bison.js
 
 This function has a cyclomatic complexity of 34, over 78 lines. To improve this, code should be broken down into smaller submodules (functions), and any redundancy eliminated.
 
-Another example is found in the previously mentioned file css3-mediaqueries.js with an ominously named function "_40", which has a cyclomatic complexity of 75, which is generally considered unmaintainable.
+Another example is found in the previously mentioned file css3-mediaqueries.js with an ominously named function "_40", which has a cyclomatic complexity of 75, generally considered unmaintainable.
 
 I used a visual studio code extension to calculate the cyclomatic complexity of different files in the project and used these values.
 </li>
 <li>
 <b>Assignment made within subexpression</b>
-In the file require-jquery.js there are a number of functions which make assignments within subexpressions. This is a code smell, as it makes code less readable.
+In the file require-jquery.js, several functions make assignments within subexpressions. This is a code smell, as it makes code less readable.
 
-An example of where this occurs, is in the following code snippet:
+An example of where this occurs is in the following code snippet:
 <code>
 
     function trimDots(ary) {
@@ -58,13 +58,13 @@ An example of where this occurs, is in the following code snippet:
     }
 </code>
 
-As can be seen, this function makes an assignment within a for loop. This is not a good practice, as it makes the code less readable. I found this code smell using SonarLint, which also found other similar issues, which would take too much to to refactor, given that no unit testing was already written.
+As can be seen, this function makes an assignment within a loop. This is not a good practice, making the code less readable. I found this code smell using SonarLint, which also found other similar issues, which would take too much to refactor, given that no unit testing was already written.
 
 </li>
 <li>
 <b>OO Abusers: Switch Statements</b>
 
-In the init function for the server js file ws.js, a switch statement is abused there. A switch is used with just one case and a default case. An if/else block or methods would have sufficed here. 
+A switch statement is abused in the init function for the server js file ws.js. A switch is used with just one case and a default case. An if/else block, or methods would have sufficed here. 
 </li>
 <li>
 <b>Code clones</b>
@@ -104,35 +104,35 @@ The file client/js/Updater.js contains type multiple small functions with simila
     }
 </code>
 
-As is seen, the function only changes by changing what value is assigned to what variable and adding a statement. This can be refactored by creating one separate function that can run in all the needed scenarios depending on the parameters used. This code smell was found using SonarCloud. This type of code smell was also found in ws.js, mobs.js, and gametypes.js.
+The function only changes by changing what value is assigned to what variable and adding a statement. This can be refactored by creating one separate function that can run in all the needed scenarios depending on the parameters used. This code smell was found using SonarCloud. This code smell was also found in ws.js, mobs.js, and gametypes.js.
 </li>
 </ol>
 
 <h2>Testing code</h2>
 <i>Describe the coverage of the impacted code and any tests that you needed to add</i>
 
-For all of our tests, we used jest, which is a free unit testing framework.
+We used jest for all of our tests, which is a free unit testing framework.
 
 <ol>
 <li>
 <b>Code with too many parameters</b>
-To test the various functions in astar.js, I encountered some difficulty, due to a lack of experience with javascript. I was unable to run the functions with the testing framework, as they work wrapped in a define statement. The solution was to copy the functions to a new file, test them there, refactor them, retest them and then copy them back to the original file.
+I encountered some difficulty testing the various functions in astar.js due to a lack of experience with javascript. I could not run the functions with the testing framework, as they work wrapped in a defined statement. The solution was to copy the functions to a new file, test them there, refactor them, retest them and then copy them back to the original file.
 <li>
 <b>Decode function</b>
 
-The decode function, which I will focus on solving does not have very many dependencies. It is a very complicated function though (hence the high cyclomatic complexity), so many tests will need to be added to cover every part of the function and make sure no breaking changes are added.
+The decode function, which I will focus on solving, does not have very many dependencies. It is a very complicated function, though (hence the high cyclomatic complexity), so many tests will need to be added to cover every part of the function and make sure no breaking changes are added.
 </li>
 </ol>
 
 <h2>Refactoring</h2>
 <i>(include a subsection for each code smell)</i>
-<i>Describe the planned refactoring, describe which steps where performed and how (e.g., using the IDE). Use screen shots where appropriate. Describe an assessment of the merit of the result. Demonstrate that the refactoring has not broken the software (run the unit tests)</i>
+<i>Describe the planned refactoring, describe which steps were performed and how (e.g., using the IDE). Use screenshots where appropriate. Describe an assessment of the merit of the result. Demonstrate that the refactoring has not broken the software (run the unit tests)</i>
 
 <ol>
 <li>
 <b>Solution for function with too many arguments</b>    
 
-To fix this smell we grouped similar variables together in a an array. For example, N, S, E, W appears to represent directions (north, south, east, and west), and because these variables are all related, they can be defined in one array. The information for "grid" and "rows" is actually unnecessary, because they are already present in grid, by analyzing the dimensions of the array.
+To fix this smell, we grouped similar variables in an array. For example, N, S, E, W appears to represent directions (north, south, east, and west), and because these variables are all related, they can be defined in one array. The information for "grid" and "rows" is unnecessary because they are already present in the grid by analyzing the array's dimensions.
 <code>
 
     function diagonalSuccessorsFree($NSEW, NSEW, grid, result, i) {
@@ -191,9 +191,9 @@ File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
 <li>
 <b>Solution for function with high cyclomatic complexity</b>
 
-To fix this code smell, I noticed that it was designed to handle many different kinds of decoding, such as strings, floating point numbers, fixed point numbers, arrays, integers, objects and binary data. There was also an operation performed for every type of data to decode, which was duplicated in the various if-else functions.
+To fix this code smell, I noticed that it was designed to handle many different kinds of decoding, such as strings, floating-point numbers, fixed-point numbers, arrays, integers, objects and binary data. An operation was also performed for every type of data to decode, which was duplicated in the various if-else functions.
 
-The code block below shows the refactoring of the decode function, after adding a number of smaller functions to handle specific types of decoding. Note that in the original code, this was all done in one large complex function, with the logic for each decoding implemented within and if-else block.
+The code block below shows the refactoring of the decode function after adding several smaller parts to handle specific types of decoding. Note that this was done in one large complex function in the original code, with the logic for each decoding implemented within an if-else block.
 
 
 <code>
@@ -348,7 +348,7 @@ The code block below shows the refactoring of the decode function, after adding 
     }
 </code>
 
-Compare to the original unrefactored code:
+Compared to the original unrefactored code:
 <code>
         
         function decode(data) {
@@ -459,19 +459,19 @@ File      | %Stmts | %Branch | %Funcs | %Lines | Uncovered Line #s
 ----------|---------|----------|---------|---------|-------                                                        
  bison.js |   87.57 |    78.26 |     100 |   87.03 | 39-40,49-51,63,71-72,82,95-96,105,151-152,178-180,193,255-256,294 
 
- As can be seen most of the branches in the decode function are covered, but because the functions are so complex, I was unsure what certain portions of the code were supposed to do, and so did not test those. I did not change those portions of the code though, so this shouldn't matter.
+ As can be seen, most of the branches in the decode function are covered, but because the functions are so complex, I was unsure what specific portions of the code were supposed to do and so did not test those. I did not change those portions of the code, though, so this shouldn't matter.
 
- Furthermore, relevant code slices would not be changed either (meaning those portion of code that are not covered by the unit tests will not have changed behavior).
+ Furthermore, relevant code slices would not be changed either (meaning those portions of code not covered by the unit tests will not have changed behaviour).
 
  <b>Merit</b>
 
- This refactoring significantly improved code readability and simplicity. And reduced the cyclomatic code complexity from 34 originally, to 22. I left some portions unchanged, because I wasn't sure what they were supposed to be doing, but with more investigation, the code complexity could further be reduced, be created more well named functions. 
+ This refactoring significantly improved code readability and simplicity. And reduced the cyclomatic code complexity from 34 initially to 22. I left some portions unchanged because I wasn't sure what they were supposed to be doing, but with more investigation, the code complexity could further be reduced be created more well-named functions. 
 
 </li>
 <li>
 <b>Solution for function with assignment made within subexpression</b>
 
-The solution for this code smell is to remove the assignment within the subexpression. As can be seen from the original vs. refactored code shown below.
+The solution for this code smell is to remove the assignment within the subexpression, as seen from the original vs. refactored code shown below.
 
 <code>
 
@@ -489,7 +489,7 @@ The solution for this code smell is to remove the assignment within the subexpre
 
 </code>
 
-The code was tested based on unit tests before and after the refactory, and the function passed all the same tests.
+The code was tested based on unit tests before and after the refactoring, and the function passed all the same tests.
 
 Below is a table showing code coverage for the function
 File                          | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
@@ -498,7 +498,7 @@ File                          | % Stmts | % Branch | % Funcs | % Lines | Uncover
 
 <b>Merit of solution</b>
 
-This is obviously a small refactoring, and the code smell is relatively minor. Nonetheless, in a real world application, performing this refactoring in the many places throughout the code where the code smell appears, would improve readabilitiy and maintainability.
+This is a small refactoring, and the code smell is relatively minor. Nonetheless, in an actual world application, performing this refactoring in the many places throughout the code where the code smell appears would improve readability and maintainability.
 
 </li>
 <li>
@@ -628,6 +628,6 @@ The solution for this code smell is to implement all the code variants within on
 | March 5th      | 3pm | Team | Meeting to discuss Milestone 2 | 
 | March 14      | 10am      |   Sam | Looked into potential code smell, wrote a few in the wiki. |
 | March 15 | 10am | Sam | Investigated code complexity of different functions identified decode function, looked into how to write unit tests in java script. Wrote unit tests for decode function. Refactored code to reduce cyclomatic complexity. |
-| March 16 | 10am | Sam | Created unit tests for astar.js and refactored code to reduce number of variables in function
-| March 17 | 5pm | Sam | Created unit tests for trimDots_function_to_test.js and refactored code to reduce number of variables in function
-| March 17 | 7pm | Sam | Worked on wiki page to fully update all info about code smells previously worked on.
+| March 16 | 10am | Sam | Created unit tests for astar.js and refactored code to reduce the number of variables in the function
+| March 17 | 5pm | Sam | Created unit tests for trimDots_function_to_test.js and refactored code to reduce the number of variables in the function
+| March 17 | 7pm | Sam | Worked on the wiki page to fully update all info about code smells previously worked on.
