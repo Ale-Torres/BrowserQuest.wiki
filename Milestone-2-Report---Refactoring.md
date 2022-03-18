@@ -135,6 +135,12 @@ The decode function, which I will focus on solving, does not have very many depe
 </li>
 </ol>
 
+<b>Re used if statements</b>
+
+For the processmap.js where there was repetitive if statements, unit tests under processmap.test.js 
+ to test the shortening of the methods. The purpose of the tests is to determine if the new if statements passed in yielded the same output 'result'. I tested each if statement in the method processMap for each statement to make sure nothing is broken.
+
+
 <h2>Refactoring</h2>
 <i>(include a subsection for each code smell)</i>
 <i>Describe the planned refactoring, describe which steps were performed and how (e.g., using the IDE). Use screenshots where appropriate. Describe an assessment of the merit of the result. Demonstrate that the refactoring has not broken the software (run the unit tests)</i>
