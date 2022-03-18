@@ -129,6 +129,14 @@ The code block below shows the function to handle the operation that is perforem
         }
     }
 </code>
+
+Coverage for the decode function unit tests can be shown below
+File      | %Stmts | %Branch | %Funcs | %Lines | Uncovered Line #s                                                 
+----------|---------|----------|---------|---------|-------                                                        
+ bison.js |   87.57 |    78.26 |     100 |   87.03 | 39-40,49-51,63,71-72,82,95-96,105,151-152,178-180,193,255-256,294 
+
+ As can be seen most of the branches in the decode function are covered, but because the functions are so complex, I was unsure what portions of the code were supposed to do, and so did not test those. I did not change those portions of the code though, so this shouldn't matter.
+
 </li>
 </ol>
 <h2>Team Work Log</h2>
