@@ -59,6 +59,13 @@ The decode function, which I will focus on solving does not have very many depen
 <i>(include a subsection for each code smell)</i>
 <i>Describe the planned refactoring, describe which steps where performed and how (e.g., using the IDE). Use screen shots where appropriate. Describe an assessment of the merit of the result. Demonstrate that the refactoring has not broken the software (run the unit tests)</i>
 
+Below is a table showing code coverage for the astar.js function after refactoring
+
+----------|---------|----------|---------|---------|-------------------------------------------------------------------
+File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                 
+----------|---------|----------|---------|---------|-------------------------------------------------------------------                                                                 
+ astar.js |   99.06 |    96.82 |     100 |   99.06 | 169
+
 <ol>
 <li>
 <b>Solution for function with too many arguments</b>    
