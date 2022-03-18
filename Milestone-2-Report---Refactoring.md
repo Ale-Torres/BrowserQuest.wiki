@@ -62,11 +62,7 @@ As can be seen, this function makes an assignment within a loop. This is not a g
 
 </li>
 <li>
-<b>OO Abusers: Switch Statements</b>
-
-A switch statement is abused in the init function for the server js file ws.js. A switch is used with just one case and a default case. An if/else block, or methods would have sufficed here. 
-
-Redundant and avoidable conditional statements
+<b>Redundant and avoidable conditional statements</b>
 
 Throughout the processmap.js file there was several locations across functions where there was redundant if / for statements. The functions were found adding extra if statements when they led to the same outcome in some cases. Below is an example: 
 <code>
