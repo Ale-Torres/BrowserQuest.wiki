@@ -519,6 +519,64 @@ This is a small refactoring, and the code smell is relatively minor. Nonetheless
 
 </li>
 <li>
+<b>Solution for Redundant and avoidable conditional statements.</b>
+
+Below is the original code under processMap that has repetitive if statements code smell. 
+<code>
+module.exports = function processMap(json, options) {
+   
+    var handleProp = function(property, id) {
+        if(property.name === "c") {
+            collidingTiles[id] = true;
+        }
+        
+        if(mode === "client") {
+            if(property.name === "v") {
+                map.high.push(id);
+            }
+            if(property.name === "length") {
+                if(!map.animated[id]) {
+                    map.animated[id] = {};
+                }
+                map.animated[id].l = property.value;
+            }
+            if(property.name === "delay") {
+                if(!map.animated[id]) {
+                    map.animated[id] = {};
+                }
+                map.animated[id].d = property.value;
+            }
+        }
+    }
+    
+</code>
+
+And below is the refactoring to minimize the over use of if statements code smell. The if statements are merged and organized where if they produce the same outcome they can be linked together to save conditions. 
+<code>
+
+    var handleProp = function(property, id) {
+        if(property.name === "c") {
+            collidingTiles[id] = true;
+        }
+        
+        if((mode === "client") && (property.name === "v")) {
+            map.high.push(id);
+            }
+            if(property.name === "length") {
+                map.animated[id].l = property.value;
+            }
+            if(property.name === "delay") {
+                map.animated[id].d = property.value;
+            }
+            if(!map.animated[id]) {
+                map.animated[id] = {};
+            }
+        }
+    }
+</code>
+
+
+<li>
 <b>Solution for function with duplicate code.</b>
 
 The solution for this code smell is to implement all the code variants within one function and call the function with variables to change behaviour. The change can be seen in the two code fragments below, showing the original code compared to the refactored code.
