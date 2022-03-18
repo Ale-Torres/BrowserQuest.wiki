@@ -64,12 +64,47 @@ As can be seen, this function makes an assignment within a for loop. This is not
 <li>
 <b>OO Abusers: Switch Statements</b>
 
-In the init function for the server js file ws.js, a switch statement is abused there. A switch is used with just one case and a default case. An if/else block or methods would have sufficed here.
+In the init function for the server js file ws.js, a switch statement is abused there. A switch is used with just one case and a default case. An if/else block or methods would have sufficed here. 
 </li>
 <li>
-<b>Speculative Generality</b>
+<b>Code clones</b>
 
-There are a lot of unused variables and methods throughout the project. Usually variables that are never called or used for example self in client/js/entity.js or empty function temp in bin/r.js.
+The file client/js/Updater.js contains type multiple small functions with similar implementation. They are type 3 clones. The code fragment below shows the code smell.
+<code>
+
+    else if(c.orientation === Types.Orientations.RIGHT) {
+        c.movement.start(this.game.currentTime,
+            function(x) {
+            c.x = x;
+            c.hasMoved();
+            },
+            function() {
+            c.x = c.movement.endValue;
+            c.hasMoved();
+            c.nextStep();
+            },
+            c.x + tick,
+            c.x + 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.UP) {
+        c.movement.start(this.game.currentTime,
+            function(y) {
+            c.y = y;
+            c.hasMoved();
+            },
+            function() {
+            c.y = c.movement.endValue;
+            c.hasMoved();
+            c.nextStep();
+            },
+            c.y - tick,
+            c.y - 16,
+            c.moveSpeed);
+    }
+</code>
+
+As is seen, the function only changes by changing what value is assigned to what variable and adding a statement. This can be refactored by creating one separate function that can run in all the needed scenarios depending on the parameters used. This code smell was found using SonarCloud. This type of code smell was also found in ws.js, mobs.js, and gametypes.js.
 </li>
 </ol>
 
@@ -465,6 +500,125 @@ File                          | % Stmts | % Branch | % Funcs | % Lines | Uncover
 
 This is obviously a small refactoring, and the code smell is relatively minor. Nonetheless, in a real world application, performing this refactoring in the many places throughout the code where the code smell appears, would improve readabilitiy and maintainability.
 
+</li>
+<li>
+<b>Solution for function with duplicate code.</b>
+
+The solution for this code smell is to implement all the code variants within one function and call the function with variables to change behaviour. The change can be seen in the two code fragments below, showing the original code compared to the refactored code.
+
+<code>
+
+    if(c.orientation === Types.Orientations.LEFT) {
+        c.movement.start(this.game.currentTime,
+            function(x) {
+            c.x = x;
+            c.hasMoved();
+            },
+            function() {
+            c.x = c.movement.endValue;
+            c.hasMoved();
+            c.nextStep();
+            },
+            c.x - tick,
+            c.x - 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.RIGHT) {
+        c.movement.start(this.game.currentTime,
+            function(x) {
+            c.x = x;
+            c.hasMoved();
+            },
+            function() {
+            c.x = c.movement.endValue;
+            c.hasMoved();
+            c.nextStep();
+            },
+            c.x + tick,
+            c.x + 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.UP) {
+        c.movement.start(this.game.currentTime,
+            function(y) {
+            c.y = y;
+            c.hasMoved();
+            },
+            function() {
+            c.y = c.movement.endValue;
+            c.hasMoved();
+            c.nextStep();
+            },
+            c.y - tick,
+            c.y - 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.DOWN) {
+        c.movement.start(this.game.currentTime,
+            function(y) {
+            c.y = y;
+            c.hasMoved();
+            },
+            function() {
+            c.y = c.movement.endValue;
+            c.hasMoved();
+            c.nextStep();
+            },
+            c.y + tick,
+            c.y + 16,
+            c.moveSpeed);
+    }
+
+</code>
+<code>
+
+    updateorstop = function(axis, value, stop){
+        if(axis == 0){
+            c.x = value;
+        } 
+        else {
+            c.y = value;
+        }
+        // Run as stop function
+        if(stop == 1){
+            c.nextStep();
+        }
+        c.hasMoved();
+    }
+
+    if(c.orientation === Types.Orientations.LEFT) {
+        c.movement.start(this.game.currentTime,
+            updateorstop(0, x, 0),
+            updateorstop(0, c.movement.endValue, 1),
+            c.x - tick,
+            c.x - 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.RIGHT) {
+        c.movement.start(this.game.currentTime,
+            updateorstop(0, x, 0),
+            updateorstop(0, c.movement.endValue, 1),
+            c.x + tick,
+            c.x + 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.UP) {
+        c.movement.start(this.game.currentTime,
+            updateorstop(0, y, 0),
+            updateorstop(0, c.movement.endValue, 1),
+            c.y - tick,
+            c.y - 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.DOWN) {
+        c.movement.start(this.game.currentTime,
+            updateorstop(0, y, 0),
+            updateorstop(0, c.movement.endValue, 1),
+            c.y + tick,
+            c.y + 16,
+            c.moveSpeed);
+    }
+</code>
 </li>
 </ol>
 <h2>Team Work Log</h2>
