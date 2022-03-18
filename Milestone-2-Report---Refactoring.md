@@ -111,7 +111,6 @@ To fix this smell we grouped similar variables together in a an array. For examp
         return result;
     }
 </code>
-
 <i>Figure 2: The original astar.js file</i>
 </li>
 <li>
@@ -120,7 +119,6 @@ To fix this smell we grouped similar variables together in a an array. For examp
 To fix this code smell, I noticed that it was designed to handle many different kinds of decoding, such as strings, floating point numbers, fixed point numbers, arrays, integers, objects and binary data. There was also an operation performed for every type of data to decode, which was duplicated in the various if-else functions.
 
 The code block below shows the function to handle the operation that is perforemd in various places throughout the if-else statements.
-
 <code>
     
     function _add_decoded_sec(frame, decoding, key=null) {
@@ -131,10 +129,8 @@ The code block below shows the function to handle the operation that is perforem
         }
     }
 </code>
-
 </li>
 </ol>
-
 <h2>Team Work Log</h2>
 
 | Date        | Time          | Members  | Action |
