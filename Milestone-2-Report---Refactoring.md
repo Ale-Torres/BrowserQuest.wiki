@@ -13,6 +13,8 @@
 In the function astar.js, there are multiple functions with too many arguments. Also, the parameters to these functions are vaguely named. 
 
 An example of this is the function diagonalSuccessors in the astar.js file, which implements the AStar pathfinder algorithm. The function declaration is "function diagonalSuccessors($N, $S, $E, $W, N, S, E, W, grid, rows, cols, result, i)". There are multiple functions with these parameters, which are passed as variables to the find algorithm function to implement the different pathfinding algorithms. Another example of this is the function init in server/js/chestarea.js. It has a parameter list of 9 including id, x, y, width, height, cx, cy, items, and world.
+
+This code smell was identified when looking through astar.js. I saw that many functions had around 13 parameters, which is a lot. Furthermore, the names were not very descriptive.
 </li>
 <li>
 <b>Function with high cyclomatic complexity</b>
@@ -40,7 +42,12 @@ There are a lot of unused variables and methods throughout the project. Usually 
 <h2>Testing code</h2>
 <i>Describe the coverage of the impacted code and any tests that you needed to add</i>
 
+For all of our tests, we used jest, which is a free unit testing framework.
+
 <ol>
+<li>
+<b>Code with too many parameters</b>
+To test the various functions in astar.js, I encountered some difficulty, due to a lack of experience with javascript. I was unable to run the functions with the testing framework, as they work wrapped in a define statement. The solution was to copy the functions to a new file, test them there, refactor them, retest them and then copy them back to the original file.
 <li>
 <b>Decode function</b>
 
@@ -56,7 +63,75 @@ The decode function, which I will focus on solving does not have very many depen
 <li>
 <b>Solution for function with too many arguments</b>    
 
-A solution to fix this smell would be to group similar variables together in a class or struct. For example, N, S, E, W appears to represent directions (north, south, east, and west), and because these variables are all related, they can be coupled together. Similarly, "rows," "columns," and possibly "grid" are connected enough that we could put these in a single class. (x, y, cx, cy, width, height) all seem to represent co-ordinates and/or measurements and could be package in some sort of measure class.
+To fix this smell we grouped similar variables together in a an array. For example, N, S, E, W appears to represent directions (north, south, east, and west), and because these variables are all related, they can be defined in one array. The information for "grid" and "rows" is actually unnecessary, because they are already present in grid, by analyzing the dimensions of the array.
+
+<code>
+
+    function diagonalSuccessors($N, $S, $E, $W, N, S, E, W, grid, result, i) {
+        $N = $NSEW[0];
+        $S = $NSEW[1];
+        $E = $NSEW[2];
+        $W = $NSEW[3];
+        N = NSEW[0];
+        S = NSEW[1];
+        E = NSEW[2];
+        W = NSEW[3];
+
+        if($N) {
+            $E && !grid[N][E] && (result[i++] = {x:E, y:N});
+            $W && !grid[N][W] && (result[i++] = {x:W, y:N});
+        }
+        if($S){
+            $E && !grid[S][E] && (result[i++] = {x:E, y:S});
+            $W && !grid[S][W] && (result[i++] = {x:W, y:S});
+        }
+        return result;
+    }
+</code>
+
+<i>Figure 1: Snipped of the refactored astar.js file</i>
+
+<code>
+
+    function diagonalSuccessors($N, $S, $E, $W, 
+    N, S, E, W, grid, cols, rows, result, i) {
+
+        $N = N > -1;
+        $S = S < rows;
+        $E = E < cols;
+        $W = W > -1;
+        if($E) {
+            $N && !grid[N][E] && (result[i++] = {x:E, y:N});
+            $S && !grid[S][E] && (result[i++] = {x:E, y:S});
+        }
+        if($W) {
+            $N && !grid[N][W] && (result[i++] = {x:W, y:N});
+            $S && !grid[S][W] && (result[i++] = {x:W, y:S});
+        }
+        return result;
+    }
+</code>
+
+<i>Figure 2: The original astar.js file</i>
+</li>
+<li>
+<b>Solution for function with high cyclomatic complexity</b>
+
+To fix this code smell, I noticed that it was designed to handle many different kinds of decoding, such as strings, floating point numbers, fixed point numbers, arrays, integers, objects and binary data. There was also an operation performed for every type of data to decode, which was duplicated in the various if-else functions.
+
+The code block below shows the function to handle the operation that is perforemd in various places throughout the if-else statements.
+
+<code>
+    
+    function _add_decoded_sec(frame, decoding, key=null) {
+        if(frame instanceof Array) {
+            frame.push(decoding);
+        }else{
+            frame[key] = decoding;
+        }
+    }
+</code>
+
 </li>
 </ol>
 
