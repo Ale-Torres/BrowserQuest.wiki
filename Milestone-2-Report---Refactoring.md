@@ -71,7 +71,39 @@ In the init function for the server js file ws.js, a switch statement is abused 
 
 The file client/js/Updater.js contains type multiple small functions with similar implementation. They are type 3 clones. The code fragment below shows the code smell.
 <code>
+
+    else if(c.orientation === Types.Orientations.RIGHT) {
+        c.movement.start(this.game.currentTime,
+            function(x) {
+            c.x = x;
+            c.hasMoved();
+            },
+            function() {
+            c.x = c.movement.endValue;
+            c.hasMoved();
+            c.nextStep();
+            },
+            c.x + tick,
+            c.x + 16,
+            c.moveSpeed);
+    }
+    else if(c.orientation === Types.Orientations.UP) {
+        c.movement.start(this.game.currentTime,
+            function(y) {
+            c.y = y;
+            c.hasMoved();
+            },
+            function() {
+            c.y = c.movement.endValue;
+            c.hasMoved();
+            c.nextStep();
+            },
+            c.y - tick,
+            c.y - 16,
+            c.moveSpeed);
+    }
 </code>
+
 As is seen, the function only changes by changing what value is assigned to what variable and adding a statement. This can be refactored by creating one separate function that can run in all the needed scenarios depending on the parameters used. This code smell was found using SonarCloud. This type of code smell was also found in ws.js, mobs.js, and gametypes.js.
 </li>
 </ol>
