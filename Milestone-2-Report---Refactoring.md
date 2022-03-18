@@ -61,7 +61,6 @@ The decode function, which I will focus on solving does not have very many depen
 
 Below is a table showing code coverage for the astar.js function after refactoring
 
-----------|---------|----------|---------|---------|-------------------------------------------------------------------
 File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                 
 ----------|---------|----------|---------|---------|-------------------------------------------------------------------                                                                 
  astar.js |   99.06 |    96.82 |     100 |   99.06 | 169
