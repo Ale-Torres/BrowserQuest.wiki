@@ -177,6 +177,8 @@ File      | %Stmts | %Branch | %Funcs | %Lines | Uncovered Line #s
 
  As can be seen most of the branches in the decode function are covered, but because the functions are so complex, I was unsure what portions of the code were supposed to do, and so did not test those. I did not change those portions of the code though, so this shouldn't matter.
 
+ Furthermore, relevant code slices would not be changed either (meaning those portion of code that are not covered by the unit tests will not have changed behavior).
+
 </li>
 <li>
 <b>Solution for function with assignment made within subexpression</b>
@@ -198,6 +200,14 @@ The solution for this code smell is to remove the assignment within the subexpre
                 i -= 1;
 
 </code>
+
+The code was tested based on unit tests before and after the refactory, and the function passed all the same tests.
+
+Below is a table showing code coverage for the function
+File                          | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------------------------|---------|----------|---------|---------|-------------------                         
+ trimDots_function_to_test.js |   92.85 |    69.23 |     100 |   92.85 | 26
+
 </li>
 </ol>
 <h2>Team Work Log</h2>
@@ -207,3 +217,6 @@ The solution for this code smell is to remove the assignment within the subexpre
 | March 5th      | 3pm | Team | Meeting to discuss Milestone 2 | 
 | March 14      | 10am      |   Sam | Looked into potential code smell, wrote a few in the wiki. |
 | March 15 | 10am | Sam | Investigated code complexity of different functions identified decode function, looked into how to write unit tests in java script. Wrote unit tests for decode function. Refactored code to reduce cyclomatic complexity. |
+| March 16 | 10am | Sam | Created unit tests for astar.js and refactored code to reduce number of variables in function
+| March 17 | 5pm | Sam | Created unit tests for trimDots_function_to_test.js and refactored code to reduce number of variables in function
+| March 17 | 7pm | Sam | Worked on wiki page to fully update all info about code smells previously worked on.
