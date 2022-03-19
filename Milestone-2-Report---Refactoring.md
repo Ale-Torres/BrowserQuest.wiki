@@ -711,4 +711,4 @@ The solution for this code smell is to implement all the code variants within on
 | March 17 | 9pm | Sam | Worked on code smell related to embedded function call (trimDots) function. |
 | March 18 | 11am | Sam | Worked on wiki some more |
 | March 18th | 3pm | Alejandro | Finished writing unit tests and refactoring for processmap | 
-| March 18th | 5pm | Alejandro | Wrote and updated wiki for code smell share of work and reviewing all other work and finishing the wiki missing parts | 
+| March 18th | 5pm | Alejandro | Wrote and updated wiki for code smell share of work and reviewing all other work and finishing the milestone 2 missing parts | 
