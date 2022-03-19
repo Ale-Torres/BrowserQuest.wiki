@@ -696,6 +696,9 @@ The solution for this code smell is to implement all the code variants within on
             c.moveSpeed);
     }
 </code>
+Merit
+
+As can be seen above, the code is more readable and maintainable. There is also one point of failure in case of a future bug. To fix the code, a developer would simply need to go to the source function instead of fixing multiple instances.
 </li>
 </ol>
 <h2>Team Work Log</h2>
@@ -705,12 +708,18 @@ The solution for this code smell is to implement all the code variants within on
 | March 5      | 3pm | Team | Meeting to discuss Milestone 2 | 
 | March 13      | 1pm | Team | Meeting to discuss potential code smells and create a code smell google doc to work on individually | 
 | March 14      | 10am      |   Sam | Looked into potential code smell, wrote a few in the wiki. |
+| March 14 | 3pm | Emmanuel | Researched potential online code smell tools to help with milestone. |
 | March 15 | 10am | Sam | Investigated code complexity of different functions identified decode function, looked into how to write unit tests in java script. Wrote unit tests for decode function. Refactored code to reduce cyclomatic complexity. |
 | March 15 | 7pm | Alejandro | Identified and began writing unit tests for processmap | 
 | March 16 | 10am | Sam | Created unit tests for astar.js and refactored code to reduce the number of variables in the function |
+| March 16 | 10pm | Emmanuel | Identified code smells in client/js files and documented them in separate doc before merging into wiki. |
+| March 17 | 1pm | Emmanuel | Added missing code smells to wiki page along with descriptions and created issue to refactor smell. |
 | March 17 | 5pm | Sam | Created unit tests for trimDots_function_to_test.js and refactored code to reduce the number of variables in the function |
 | March 17 | 7pm | Sam | Worked on the wiki page to fully update all info about code smells previously worked on. |
+| March 17 | 10pm | Emmanuel | Created new branch and refactored duplicate code in updater.js. |
 | March 17 | 9pm | Sam | Worked on code smell related to embedded function call (trimDots) function. |
 | March 18 | 11am | Sam | Worked on wiki some more |
+| March 18 | 12pm | Emmanuel | Updated wiki page with refactoring details. |
 | March 18 | 3pm | Alejandro | Finished writing unit tests and refactoring for processmap | 
-| March 18 | 5pm | Alejandro | Wrote and updated wiki for code smell share of work and reviewing all other work and finishing the milestone 2 missing parts | 
+| March 18 | 5pm | Alejandro | Wrote and updated wiki for code smell share of work and reviewing all other work and finishing the milestone |
+| March 18 | 6pm | Emmanuel | Worked on units tests for updater.js |
