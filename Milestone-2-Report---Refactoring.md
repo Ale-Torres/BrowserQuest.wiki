@@ -574,7 +574,9 @@ And below is the refactoring to minimize the over use of if statements code smel
     }
 </code>
 
-As seen above the code is linked more smoothly and a handful if pointless if statements are removed in each if statement above. 
+Merit
+
+As seen above the code is linked more smoothly and a handful if pointless if statements are removed in each if statement above. The changes improved code readability and simplicity with less clutter for if statements. There are possibly other files with methods that can follow this process to help assist in clutter and run time. 
 
 <li>
 <b>Solution for function with duplicate code.</b>
